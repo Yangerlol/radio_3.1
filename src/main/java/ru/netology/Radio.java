@@ -1,96 +1,72 @@
 package ru.netology;
+ public class Radio {
+    private int currentStation;
+    private int currentVolume;
+    private int maxStation;
 
-public class Radio {
-    // Поля: приватные, чтобы управлять доступом
-    private int currentStation; // Номер текущей радиостанции (0-9)
-    private int currentVolume;  // Уровень громкости звука (0-10)
+    // Конструктор по умолчанию (выставляет 10 станций)
+    public Radio() {
+        this.maxStation = 9; // Станции от 0 до 9 (всего 10)
+    }
 
-    // --- Управление радиостанцией (0-9) ---
+    // Конструктор с параметром (принимает желаемое количество станций)
+    public Radio(int stationsCount) {
+        this.maxStation = stationsCount - 1; // Если 20 станций, то индексы от 0 до 19
+    }
 
-    // Геттер для получения текущей станции
+    public void next() {
+        if (currentStation != maxStation) {
+            currentStation++;
+        } else {
+            currentStation = 0;
+        }
+    }
+
+    public void prev() {
+        if (currentStation != 0) {
+            currentStation--;
+        } else {
+            currentStation = maxStation;
+        }
+    }
+
     public int getCurrentStation() {
         return currentStation;
     }
 
-    /**
-     * Устанавливает номер радиостанции.
-     * Номер станции должен быть в пределах от 0 до 9.
-     * Если передано недопустимое значение, станция не меняется.
-     */
-    public void setCurrentStation(int newCurrentStation) {
-        if (newCurrentStation < 0) {
+    public void setCurrentStation(int currentStation) {
+        if (currentStation < 0) {
             return;
         }
-        if (newCurrentStation > 9) {
+        if (currentStation > maxStation) {
             return;
         }
-        this.currentStation = newCurrentStation;
+        this.currentStation = currentStation;
     }
 
-    /**
-     * Переключает на следующую радиостанцию.
-     * Если текущая станция 9, то переключает на 0.
-     */
-    public void next() {
-        if (currentStation == 9) {
-            currentStation = 0;
-        } else {
-            currentStation = currentStation + 1;
-        }
-    }
-
-    /**
-     * Переключает на предыдущую радиостанцию.
-     * Если текущая станция 0, то переключает на 9.
-     */
-    public void prev() {
-        if (currentStation == 0) {
-            currentStation = 9;
-        } else {
-            currentStation = currentStation - 1;
-        }
-    }
-
-    // --- Управление громкостью (0-10) ---
-
-    // Геттер для получения текущей громкости
     public int getCurrentVolume() {
         return currentVolume;
     }
 
-    // Сеттер для установки громкости (для тестов или прямого указания)
-    // Хотя в задании прямого сеттера не требовалось, он полезен для инициализации.
-    public void setCurrentVolume(int newCurrentVolume) {
-        if (newCurrentVolume < 0) {
-            currentVolume = 0;
+    public void setCurrentVolume(int currentVolume) {
+        if (currentVolume < 0) {
             return;
         }
-        if (newCurrentVolume > 10) {
-            currentVolume = 10;
+        if (currentVolume > 100) {
             return;
         }
-        this.currentVolume = newCurrentVolume;
+        this.currentVolume = currentVolume;
     }
 
-    /**
-     * Увеличивает громкость на 1.
-     * Если громкость достигла 10, остается 10.
-     */
     public void increaseVolume() {
-        if (currentVolume < 10) {
-            currentVolume = currentVolume + 1;
+        if (currentVolume < 100) {
+            currentVolume++;
         }
-        // else - если уже 10, ничего не происходит (остается 10)
     }
 
-    /**
-     * Уменьшает громкость на 1.
-     * Если громкость достигла 0, остается 0.
-     */
     public void decreaseVolume() {
         if (currentVolume > 0) {
-            currentVolume = currentVolume - 1;
+            currentVolume--;
         }
-        // else - если уже 0, ничего не происходит (остается 0)
     }
 }
